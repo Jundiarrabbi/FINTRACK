@@ -1,0 +1,117 @@
+{
+  "app": "FINTRACK",
+  "version": 2,
+  "exportedAt": "2026-12-12T00:00:00.000Z",
+  "transactions": [
+    {
+      "id": "ft_20261209_belanja1_peralatan",
+      "type": "expense",
+      "date": "2026-12-09",
+      "amount": 1311000,
+      "category": "Peralatan",
+      "desc": "Belanja #1 - Peralatan dapur",
+      "note": "Tanggal ditetapkan sesuai konfirmasi: Rabu, 9 Desember 2026.",
+      "createdAt": 1796810400001
+    },
+    {
+      "id": "ft_20261209_belanja1_bahan",
+      "type": "expense",
+      "date": "2026-12-09",
+      "amount": 91300,
+      "category": "Bahan",
+      "desc": "Belanja #1 - Bahan dan kemasan",
+      "note": "Termasuk bahan Rp91.300 dan kemasan sesuai ledger.",
+      "createdAt": 1796810400002
+    },
+    {
+      "id": "ft_20261209_belanja1_operasional",
+      "type": "expense",
+      "date": "2026-12-09",
+      "amount": 4000,
+      "category": "Peralatan",
+      "desc": "Belanja #1 - Spons Scotch Brite",
+      "note": "Di ledger berkategori Operasional; dipetakan ke Peralatan karena kategori FINTRACK terbatas.",
+      "createdAt": 1796810400003
+    },
+    {
+      "id": "ft_20261209_belanja2_peralatan",
+      "type": "expense",
+      "date": "2026-12-09",
+      "amount": 2711889,
+      "category": "Peralatan",
+      "desc": "Belanja #2 - Elektronik dan kompor",
+      "note": "Tanggal ditetapkan sesuai konfirmasi: Rabu, 9 Desember 2026.",
+      "createdAt": 1796810400004
+    },
+    {
+      "id": "ft_20261209_belanja2_bahan",
+      "type": "expense",
+      "date": "2026-12-09",
+      "amount": 756000,
+      "category": "Bahan",
+      "desc": "Belanja #2 - Bahan baku awal",
+      "note": "Termasuk Jabe Jawa sesuai ledger.",
+      "createdAt": 1796810400005
+    },
+    {
+      "id": "ft_20261207_belanja3",
+      "type": "expense",
+      "date": "2026-12-07",
+      "amount": 136000,
+      "category": "Bahan",
+      "desc": "Belanja #3 - Bahan baku",
+      "note": "Sesuai nilai transaksi pada ledger.",
+      "createdAt": 1796637600001
+    },
+    {
+      "id": "ft_20261207_belanja4_prive",
+      "type": "expense",
+      "date": "2026-12-07",
+      "amount": 25400,
+      "category": "Pribadi",
+      "desc": "Belanja #4 - Prive",
+      "note": "Sabun cuci baju dan pisau cukur setelah diskon; mengikuti kategori Prive di ledger.",
+      "createdAt": 1796637600002
+    },
+    {
+      "id": "ft_20261207_belanja5_transport",
+      "type": "expense",
+      "date": "2026-12-07",
+      "amount": 10000,
+      "category": "Transportasi",
+      "desc": "Belanja #5 - Bensin",
+      "note": "Sesuai nilai transaksi pada ledger.",
+      "createdAt": 1796637600003
+    },
+    {
+      "id": "ft_20261209_belanja6",
+      "type": "expense",
+      "date": "2026-12-09",
+      "amount": 75000,
+      "category": "Bahan",
+      "desc": "Belanja #6 - Bahan baku",
+      "note": "Sesuai nilai transaksi pada ledger.",
+      "createdAt": 1796810400006
+    },
+    {
+      "id": "ft_20261210_belanja7",
+      "type": "expense",
+      "date": "2026-12-10",
+      "amount": 63000,
+      "category": "Bahan",
+      "desc": "Belanja #7 - Bahan baku",
+      "note": "Sesuai nilai transaksi pada ledger.",
+      "createdAt": 1796896800001
+    },
+    {
+      "id": "ft_20261208_penjualan1",
+      "type": "income",
+      "date": "2026-12-08",
+      "amount": 576000,
+      "category": "Penjualan",
+      "desc": "Penjualan #1",
+      "note": "Gorengan, mie nyemek, nasi goreng rempah ayam, dan nasi goreng telur double.",
+      "createdAt": 1796724000001
+    }
+  ]
+}
