@@ -2,11 +2,14 @@ package id.jundi.fintrack
 
 import android.app.Activity
 import android.content.ContentValues
+import android.content.Intent
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.os.Environment
 import android.provider.MediaStore
 import android.webkit.JavascriptInterface
+import android.webkit.ValueCallback
 import android.webkit.WebChromeClient
 import android.webkit.WebView
 import android.webkit.WebViewClient
@@ -17,6 +20,8 @@ import java.io.FileOutputStream
 
 class MainActivity : Activity() {
     private lateinit var webView: WebView
+    private var fileChooserCallback: ValueCallback<Array<Uri>>? = null
+    private val fileChooserRequestCode = 1001
 
     inner class DownloadBridge {
         @JavascriptInterface
@@ -40,7 +45,7 @@ class MainActivity : Activity() {
                     FileOutputStream(File(dir, safeName)).use { it.write(bytes) }
                 }
                 runOnUiThread {
-                    Toast.makeText(this@MainActivity, "Backup tersimpan di folder Download: $safeName", Toast.LENGTH_LONG).show()
+                    Toast.makeText(this@MainActivity, "File tersimpan: $safeName", Toast.LENGTH_LONG).show()
                 }
             } catch (e: Exception) {
                 runOnUiThread {
@@ -60,7 +65,30 @@ class MainActivity : Activity() {
         webView.settings.allowContentAccess = true
         webView.addJavascriptInterface(DownloadBridge(), "FINTRACKBridge")
         webView.webViewClient = WebViewClient()
-        webView.webChromeClient = WebChromeClient()
+        webView.webChromeClient = object : WebChromeClient() {
+            override fun onShowFileChooser(
+                view: WebView?,
+                filePathCallback: ValueCallback<Array<Uri>>?,
+                fileChooserParams: FileChooserParams?
+            ): Boolean {
+                fileChooserCallback?.onReceiveValue(null)
+                fileChooserCallback = filePathCallback
+                val intent = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
+                    addCategory(Intent.CATEGORY_OPENABLE)
+                    type = "application/json"
+                    putExtra(Intent.EXTRA_MIME_TYPES, arrayOf("application/json", "text/json", "text/plain"))
+                }
+                return try {
+                    startActivityForResult(intent, fileChooserRequestCode)
+                    true
+                } catch (e: Exception) {
+                    fileChooserCallback?.onReceiveValue(null)
+                    fileChooserCallback = null
+                    Toast.makeText(this@MainActivity, "Tidak dapat membuka pemilih file", Toast.LENGTH_LONG).show()
+                    false
+                }
+            }
+        }
         setContentView(webView)
         if (savedInstanceState == null) {
             webView.loadUrl("file:///android_asset/index.html")
@@ -69,12 +97,30 @@ class MainActivity : Activity() {
         }
     }
 
+    @Deprecated("Deprecated in Java")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == fileChooserRequestCode) {
+            val result = if (resultCode == RESULT_OK) {
+                data?.data?.let { arrayOf(it) }
+            } else null
+            fileChooserCallback?.onReceiveValue(result)
+            fileChooserCallback = null
+        }
+    }
+
     override fun onSaveInstanceState(outState: Bundle) {
         webView.saveState(outState)
         super.onSaveInstanceState(outState)
     }
 
-    @Deprecated("Deprecated in Android API")
+    override fun onDestroy() {
+        fileChooserCallback?.onReceiveValue(null)
+        fileChooserCallback = null
+        super.onDestroy()
+    }
+
+    @Deprecated("Deprecated in Java")
     override fun onBackPressed() {
         if (webView.canGoBack()) webView.goBack() else super.onBackPressed()
     }
